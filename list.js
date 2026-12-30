@@ -17,7 +17,7 @@
   search.after(download);
 
   function readRegistrations() {
-    const raw = localStorage.getItem("Registration") ?? localStorage.getItem("registrations");
+    const raw = localStorage.getItem("campusRegistrations");
     const records = raw === null ? [] : JSON.parse(raw);
     if (!Array.isArray(records)) throw new Error("Expected a registration list");
 
