@@ -1,0 +1,950 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101828">
+  <meta name="description" content="CampusConnect — simple event registration for students.">
+  <title>CampusConnect | Event Portal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --ink: #172033;
+      --muted: #667085;
+      --line: #e7ebf2;
+      --primary: #635bff;
+      --primary-dark: #5148e5;
+      --soft-purple: #f0efff;
+      --green: #15966b;
+      --soft-green: #e9f8f1;
+      --orange: #e58b36;
+      --soft-orange: #fff4e8;
+      --blue: #3184d6;
+      --soft-blue: #eaf4ff;
+      --danger: #d94b55;
+      --shadow: 0 12px 35px rgba(27, 39, 71, .06);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.5;
+    }
+
+    button, input, select { font: inherit; }
+
+    button { cursor: pointer; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: rgba(255,255,255,.92);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -.7px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      color: white;
+      background: linear-gradient(135deg, #766dff, #5148e5);
+      box-shadow: 0 6px 14px rgba(99,91,255,.25);
+      font-size: 19px;
+    }
+
+    .brand span:last-child { color: var(--primary); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: #596276;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    .nav-cta, .btn-primary {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--primary);
+      color: white;
+      padding: 11px 17px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .nav-cta:hover, .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin: 30px auto 34px;
+      padding: 54px 54px;
+      border-radius: 26px;
+      color: white;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255,255,255,.18), transparent 26%),
+        radial-gradient(circle at 70% 100%, rgba(123,114,255,.55), transparent 35%),
+        linear-gradient(115deg, #25205f, #5148d9 65%, #746bff);
+      box-shadow: 0 20px 50px rgba(66,57,180,.18);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      right: 8%;
+      top: -110px;
+      box-shadow: 0 0 0 28px rgba(255,255,255,.035),
+                  0 0 0 58px rgba(255,255,255,.025);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 30px;
+      background: rgba(255,255,255,.10);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 20px 0 12px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 0;
+      color: rgba(255,255,255,.82);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 27px;
+    }
+
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 11px;
+      color: #302a8d;
+      background: white;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 11px;
+      color: white;
+      background: rgba(255,255,255,.08);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .section { margin: 42px 0; }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .section-kicker {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 27px;
+      letter-spacing: -.8px;
+    }
+
+    .section-heading p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .event-card {
+      position: relative;
+      overflow: hidden;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: .2s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(27,39,71,.10);
+    }
+
+    .event-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .event-icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      font-size: 22px;
+    }
+
+    .purple { color: #5b52dc; background: var(--soft-purple); }
+    .orange { color: #c97926; background: var(--soft-orange); }
+    .blue { color: #2876c2; background: var(--soft-blue); }
+
+    .event-tag {
+      padding: 6px 10px;
+      border-radius: 30px;
+      color: #16815e;
+      background: var(--soft-green);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .event-card h3 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .event-description {
+      min-height: 42px;
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .event-detail {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 11px 0;
+      color: #596276;
+      font-size: 13px;
+    }
+
+    .event-detail span:first-child {
+      width: 19px;
+      text-align: center;
+    }
+
+    .event-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 19px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .event-count-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .event-count {
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .text-link {
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      min-width: 0;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .panel-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--soft-purple);
+      color: var(--primary);
+      font-size: 19px;
+    }
+
+    .panel-heading h3 {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 19px;
+    }
+
+    .panel-heading p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .form-group { margin-bottom: 17px; }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      color: #344054;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .required { color: var(--danger); }
+
+    .form-control {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 13px;
+      border: 1px solid #dce2ec;
+      border-radius: 10px;
+      outline: none;
+      color: var(--ink);
+      background: #fff;
+      transition: .2s ease;
+    }
+
+    .form-control::placeholder { color: #a0a8b8; }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99,91,255,.12);
+    }
+
+    .form-help {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 47px;
+      margin-top: 4px;
+      font-size: 14px;
+    }
+
+    .message {
+      min-height: 20px;
+      margin: 12px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      padding: 14px 12px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fbfcff;
+    }
+
+    .stat-label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .stat-number {
+      display: block;
+      margin-top: 5px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .table-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .table-toolbar h4 {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .search-box {
+      width: min(220px, 100%);
+      min-height: 39px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      outline: none;
+      font-size: 12px;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99,91,255,.10);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    thead { background: #f8f9fc; }
+
+    th {
+      padding: 12px 13px;
+      color: #667085;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 13px;
+      border-top: 1px solid var(--line);
+      color: #475467;
+      font-size: 12px;
+    }
+
+    tbody tr:hover { background: #fbfbff; }
+
+    .empty-row {
+      padding: 30px 12px;
+      color: #98a1b2;
+      text-align: center;
+    }
+
+    .edit-panel {
+      margin-top: 20px;
+      border-color: #d9d6ff;
+      background: #fcfbff;
+    }
+
+    .edit-panel[hidden] { display: none; }
+
+    .edit-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-secondary, .btn-danger {
+      min-height: 43px;
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      color: #475467;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-secondary { flex: 1; }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: #f4d5d8;
+    }
+
+    .edit-actions .btn-primary { flex: 1; width: auto; }
+
+    .notice {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      margin: 25px 0 45px;
+      padding: 16px 18px;
+      border: 1px solid #dce9ff;
+      border-radius: 13px;
+      color: #49617d;
+      background: #f0f6ff;
+      font-size: 12px;
+    }
+
+    .notice strong { color: #284c78; }
+
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid var(--line);
+      color: #8992a3;
+      background: white;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .event-grid { grid-template-columns: repeat(2, 1fr); }
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .container { width: min(100% - 28px, 1160px); }
+      .nav { min-height: 64px; }
+      .nav-links { gap: 12px; font-size: 12px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-cta { padding: 9px 12px; font-size: 12px; }
+      .hero { margin-top: 18px; padding: 34px 23px; border-radius: 20px; }
+      .hero h1 { letter-spacing: -1.3px; }
+      .hero p { font-size: 14px; }
+      .section { margin: 32px 0; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .section-heading h2 { font-size: 23px; }
+      .event-grid { grid-template-columns: 1fr; }
+      .event-description { min-height: auto; }
+      .panel { padding: 19px; }
+      .stats-row { gap: 7px; }
+      .stat-card { padding: 11px 8px; }
+      .stat-number { font-size: 21px; }
+      .stat-label { font-size: 10px; }
+      .table-toolbar { align-items: stretch; flex-direction: column; }
+      .search-box { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="CampusConnect home">
+        <span class="brand-mark">✦</span>
+        <span>Campus<span>Connect</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#events">Events</a>
+        <a href="#register">Register</a>
+        <a href="#registrations">Registrations</a>
+        <a class="nav-cta" href="#register">Get Started ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">✦ Your campus, your moments</span>
+        <h1>Make memories.<br>Be part of something.</h1>
+        <p>
+          Discover what's happening on campus and reserve your place.
+          A simpler way to join events, connect with people and never miss out.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-light" href="#events">Explore Events ↓</a>
+          <a class="btn-outline" href="#register">Register Now →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="events">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">What's happening</p>
+          <h2>Upcoming campus events</h2>
+          <p>Find an event that interests you and save your spot.</p>
+        </div>
+      </div>
+
+      <div class="event-grid">
+        <article class="event-card">
+          <div class="event-top">
+            <div class="event-icon purple">💻</div>
+            <span class="event-tag">Registration open</span>
+          </div>
+          <h3>Campus Tech Fest 2027</h3>
+          <p class="event-description">
+            A day of technology, innovation, projects and creative ideas.
+          </p>
+          <div class="event-detail"><span>📅</span> 15 January 2027</div>
+          <div class="event-detail"><span>🕘</span> 9:00 AM – 5:00 PM</div>
+          <div class="event-detail"><span>📍</span> University Auditorium</div>
+          <div class="event-footer">
+            <div>
+              <span class="event-count-label">Registered students</span>
+              <div class="event-count" id="count-event-1">0</div>
+            </div>
+            <a class="text-link" href="#register" data-event="1">Join event →</a>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <div class="event-top">
+            <div class="event-icon orange">🎭</div>
+            <span class="event-tag">Registration open</span>
+          </div>
+          <h3>Winter Cultural Night</h3>
+          <p class="event-description">
+            Celebrate campus talent with music, performances and art.
+          </p>
+          <div class="event-detail"><span>📅</span> 22 January 2027</div>
+          <div class="event-detail"><span>🕕</span> 6:00 PM – 9:00 PM</div>
+          <div class="event-detail"><span>📍</span> Central Campus Ground</div>
+          <div class="event-footer">
+            <div>
+              <span class="event-count-label">Registered students</span>
+              <div class="event-count" id="count-event-2">0</div>
+            </div>
+            <a class="text-link" href="#register" data-event="2">Join event →</a>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <div class="event-top">
+            <div class="event-icon blue">🏆</div>
+            <span class="event-tag">Registration open</span>
+          </div>
+          <h3>Inter-Department Sports Day</h3>
+          <p class="event-description">
+            Bring your team spirit and compete for campus glory.
+          </p>
+          <div class="event-detail"><span>📅</span> 30 January 2027</div>
+          <div class="event-detail"><span>🕗</span> 8:00 AM – 4:00 PM</div>
+          <div class="event-detail"><span>📍</span> University Sports Field</div>
+          <div class="event-footer">
+            <div>
+              <span class="event-count-label">Registered students</span>
+              <div class="event-count" id="count-event-3">0</div>
+            </div>
+            <a class="text-link" href="#register" data-event="3">Join event →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="register">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Save your spot</p>
+          <h2>Event registration</h2>
+          <p>Enter your details and choose the event you want to attend.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="panel">
+          <div class="panel-heading">
+            <div class="panel-icon">✍️</div>
+            <div>
+              <h3>Register for an event</h3>
+              <p>All fields are required.</p>
+            </div>
+          </div>
+
+          <form id="registration-form" novalidate>
+            <div class="form-group">
+              <label for="student-name">Full name <span class="required">*</span></label>
+              <input
+                class="form-control"
+                type="text"
+                id="student-name"
+                name="name"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="student-id">Student ID <span class="required">*</span></label>
+              <input
+                class="form-control"
+                type="text"
+                id="student-id"
+                name="studentId"
+                placeholder="Enter your student ID"
+                autocomplete="off"
+                required
+              >
+              <p class="form-help">Your student ID is used to prevent duplicate registrations.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="event-select">Select event <span class="required">*</span></label>
+              <select class="form-control" id="event-select" name="event" required>
+                <option value="">Choose an event</option>
+                <option value="1">Campus Tech Fest 2027</option>
+                <option value="2">Winter Cultural Night</option>
+                <option value="3">Inter-Department Sports Day</option>
+              </select>
+            </div>
+
+            <button class="btn-primary" type="submit">Complete Registration <span>→</span></button>
+            <p class="message" id="registration-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="panel" id="registrations">
+          <div class="panel-heading">
+            <div class="panel-icon">📋</div>
+            <div>
+              <h3>Registration overview</h3>
+              <p>View student registrations and event totals.</p>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-card">
+              <span class="stat-label">Tech Fest</span>
+              <strong class="stat-number" id="total-event-1">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Cultural Night</span>
+              <strong class="stat-number" id="total-event-2">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Sports Day</span>
+              <strong class="stat-number" id="total-event-3">0</strong>
+            </div>
+          </div>
+
+          <div class="table-toolbar">
+            <h4>All registrations</h4>
+            <input
+              class="search-box"
+              type="search"
+              id="search-student-id"
+              placeholder="Search by student ID..."
+              aria-label="Search registrations by student ID"
+            >
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Student name</th>
+                  <th scope="col">Student ID</th>
+                  <th scope="col">Event</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="registration-list">
+                <tr>
+                  <td class="empty-row" colspan="4">No registrations yet. Be the first to register!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel edit-panel" id="edit-panel" hidden>
+        <div class="panel-heading">
+          <div class="panel-icon">✏️</div>
+          <div>
+            <h3>Edit registration</h3>
+            <p>Change the event associated with this registration.</p>
+          </div>
+        </div>
+
+        <form id="edit-form" novalidate>
+          <input type="hidden" id="edit-registration-id">
+
+          <div class="form-group">
+            <label for="edit-student-name">Student name</label>
+            <input class="form-control" type="text" id="edit-student-name" readonly>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-student-id">Student ID</label>
+            <input class="form-control" type="text" id="edit-student-id" readonly>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-event-select">New event</label>
+            <select class="form-control" id="edit-event-select" name="event" required>
+              <option value="">Choose an event</option>
+              <option value="1">Campus Tech Fest 2027</option>
+              <option value="2">Winter Cultural Night</option>
+              <option value="3">Inter-Department Sports Day</option>
+            </select>
+          </div>
+
+          <div class="edit-actions">
+            <button class="btn-primary" type="submit" id="save-edit-button">Save changes</button>
+            <button class="btn-secondary" type="button" id="cancel-edit-button">Cancel</button>
+          </div>
+          <p class="message" id="edit-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <div class="notice">
+        <span>ℹ️</span>
+        <div>
+          <strong>Student reminder</strong><br>
+          Please check your student ID and selected event before submitting.
+          The same student ID can register for different events, but only once per event.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2027 CampusConnect · Built for a better campus experience.
+    </div>
+  </footer>
+
+  <script src="./add.js" defer></script>
+  <script src="./list.js" defer></script>
+  <script src="./change.js" defer></script>
+
+  <script>
+    // Convenience: clicking an event card's Join link preselects that event.
+    document.querySelectorAll("[data-event]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const eventSelect = document.getElementById("event-select");
+        eventSelect.value = link.dataset.event;
+      });
+    });
+  </script>
+</body>
+</html>
