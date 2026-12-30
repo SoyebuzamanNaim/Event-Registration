@@ -57,6 +57,7 @@
       button.className = action === "edit" ? "btn-secondary edit-btn" : "btn-danger delete-btn";
       button.textContent = action === "edit" ? "Edit" : "Delete";
       button.dataset.action = action;
+      button.dataset.registrationId = record.id;
       button.dataset.id = record.id;
       button.dataset.index = record.index;
       actions.append(button, " ");
